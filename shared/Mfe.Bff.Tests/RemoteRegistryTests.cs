@@ -124,6 +124,15 @@ public sealed class RemoteRegistryTests
     }
 
     [Theory]
+    [InlineData("fil-o-mat", true)]
+    [InlineData("3d-o-mat", true)]
+    [InlineData("-o-mat", false)]
+    [InlineData("Fil", false)]
+    [InlineData("a", false)]
+    public void Ids_are_path_segments_and_may_start_with_a_digit(string id, bool valid) =>
+        Assert.Equal(valid, RegistrationRules.IsValidId(id));
+
+    [Theory]
     [InlineData("/debug")]
     [InlineData("/debug/registry")]
     [InlineData("/login")]
