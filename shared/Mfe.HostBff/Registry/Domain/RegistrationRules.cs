@@ -8,8 +8,9 @@ public sealed record RegistrationProblem(string Field, string Message, bool Conf
 /// <summary>What a registration must satisfy before the host routes to it and shows its pages.</summary>
 public static partial class RegistrationRules
 {
-    /// <summary>Lower case, digits and dashes: it becomes a path segment of /remotes/{id}/ and /api/{id}/.</summary>
-    [GeneratedRegex("^[a-z][a-z0-9-]{1,62}$")]
+    /// <summary>Lower case, digits and dashes: it becomes a path segment of /remotes/{id}/ and /api/{id}/. A digit may
+    /// come first (3d-o-mat); the JavaScript identifier for Module Federation is the federation name, not the id.</summary>
+    [GeneratedRegex("^[a-z0-9][a-z0-9-]{1,62}$")]
     private static partial Regex IdPattern();
 
     /// <summary>A JavaScript identifier: Module Federation uses it as the remote's global name.</summary>
@@ -43,7 +44,7 @@ public static partial class RegistrationRules
 
         if (!IsValidId(registration.Id))
         {
-            problems.Add(new("id", "Use 2 to 63 lower case letters, digits or dashes, starting with a letter."));
+            problems.Add(new("id", "Use 2 to 63 lower case letters, digits or dashes, starting with a letter or digit."));
         }
         else if (reservedIds.Contains(registration.Id, StringComparer.OrdinalIgnoreCase))
         {
